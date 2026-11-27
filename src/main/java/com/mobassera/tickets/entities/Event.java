@@ -1,5 +1,6 @@
 package com.mobassera.tickets.entities;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -12,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -74,6 +76,9 @@ public class Event {
 
     @ManyToMany (mappedBy = "staffingEvents")
     private List<User> staff = new ArrayList<>();
+
+    @OneToMany (mappedBy = "event", cascade = CascadeType.ALL)
+    private List<TicketType> ticketTypes = new ArrayList<>();
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
