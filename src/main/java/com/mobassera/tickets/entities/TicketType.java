@@ -19,6 +19,7 @@ import jakarta.persistence.Column;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.springframework.data.annotation.CreatedDate;
@@ -41,6 +42,8 @@ public class TicketType {
     @Column(nullable = false)
     private String name;
 
+    private String description;
+
     @Column(nullable = false)
     private Double price;
 
@@ -61,6 +64,26 @@ public class TicketType {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof TicketType ticketType)) {
+            return false;
+        }
+        return Objects.equals(id, ticketType.id)
+                && Objects.equals(name, ticketType.name)
+                && Objects.equals(description, ticketType.description) 
+                && Objects.equals(price, ticketType.price)
+                && Objects.equals(totalAvailable, ticketType.totalAvailable)
+                && Objects.equals(createdAt, ticketType.createdAt)
+                && Objects.equals(updatedAt, ticketType.updatedAt);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, description, price, totalAvailable, createdAt, updatedAt);
+    }
 
 }

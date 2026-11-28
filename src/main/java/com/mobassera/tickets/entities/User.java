@@ -12,7 +12,7 @@ import jakarta.persistence.CascadeType;
 import java.util.UUID;
 import java.util.List;
 import java.util.ArrayList;
-import com.mobassera.tickets.entities.Event;
+import java.util.Objects;
 
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -70,6 +70,26 @@ public class User {
     @LastModifiedDate
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof User user)) {
+            return false;
+        }
+        return Objects.equals(id, user.id)
+                && Objects.equals(username, user.username)
+                && Objects.equals(email, user.email)
+                && Objects.equals(createdAt, user.createdAt)
+                && Objects.equals(updatedAt, user.updatedAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, username, email, createdAt, updatedAt);
+    }
 
     //TODO:Using @CreatedDate and @LastModifiedDate requires Spring Data JPA auditing to be enabled.
     

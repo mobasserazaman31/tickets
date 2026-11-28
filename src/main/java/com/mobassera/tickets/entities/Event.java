@@ -22,6 +22,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.springframework.data.annotation.CreatedDate;
@@ -87,5 +88,31 @@ public class Event {
     @LastModifiedDate
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Event event)) {
+            return false;
+        }
+        return Objects.equals(id, event.id)
+                && Objects.equals(name, event.name)
+                && Objects.equals(start, event.start)
+                && Objects.equals(end, event.end)
+                && Objects.equals(salesStart, event.salesStart)
+                && Objects.equals(salesEnd, event.salesEnd)
+                && Objects.equals(venue, event.venue)
+                && status == event.status
+                && Objects.equals(createdAt, event.createdAt)
+                && Objects.equals(updatedAt, event.updatedAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, start, end, salesStart, salesEnd, venue, status,
+                organizer, createdAt, updatedAt);
+    }
 
 }

@@ -20,6 +20,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import org.springframework.data.annotation.CreatedDate;
@@ -58,4 +59,23 @@ public class TicketValidation {
     @LastModifiedDate 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof TicketValidation validation)) {
+            return false;
+        }
+        return Objects.equals(id, validation.id)
+                && status == validation.status
+                && Objects.equals(createdAt, validation.createdAt)
+                && Objects.equals(updatedAt, validation.updatedAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, status, createdAt, updatedAt);
+    }
 }

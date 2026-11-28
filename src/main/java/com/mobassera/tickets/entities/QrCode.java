@@ -19,6 +19,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import java.util.UUID;
+import java.util.Objects;
 
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -56,4 +57,24 @@ public class QrCode {
     @LastModifiedDate 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof QrCode qrCode)) {
+            return false;
+        }
+        return Objects.equals(id, qrCode.id)
+                && status == qrCode.status
+                && Objects.equals(value, qrCode.value)
+                && Objects.equals(createdAt, qrCode.createdAt)
+                && Objects.equals(updatedAt, qrCode.updatedAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, status, value, createdAt, updatedAt);
+    }
 }
