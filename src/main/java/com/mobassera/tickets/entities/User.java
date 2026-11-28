@@ -31,7 +31,6 @@ import lombok.Setter;
 @Setter 
 @NoArgsConstructor 
 @AllArgsConstructor 
-@Builder 
 public class User {
 
     @Id
