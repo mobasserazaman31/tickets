@@ -1,0 +1,49 @@
+package com.mobassera.tickets.controllers;
+
+import java.util.UUID;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.mobassera.tickets.domain.CreateEventRequest;
+import com.mobassera.tickets.domain.entities.Event;
+import com.mobassera.tickets.services.EventService;
+
+import jakarta.validation.Valid;
+
+import com.mobassera.tickets.dtos.CreateEventRequestDto;
+import com.mobassera.tickets.dtos.CreateEventResponseDto;
+import com.mobassera.tickets.mappers.EventMapper;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@RestController 
+@RequestMapping ("/api/v1/events")
+@RequiredArgsConstructor 
+@Slf4j 
+public class EventController {
+
+    private final EventService eventService;
+    private final EventMapper eventMapper;
+
+    @PostMapping 
+    public ResponseEntity<CreateEventResponseDto> createEvent(@AuthenticationPrincipal Jwt jwt, @Valid  @RequestBody CreateEventRequestDto requestDto) {
+        CreateEventRequest createEventRequest = eventMapper.fromDto(requestDto);
+        UUID organizerId = UUID.fromString(jwt.getSubject());
+        log.info("Creating event for organizer with ID {}", organizerId);
+        
+        Event event = eventService.createEvent(organizerId,createEventRequest);
+        CreateEventResponseDto responseDto = eventMapper.toDto(event);
+        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
+    }
+
+
+
+    
+}

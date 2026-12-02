@@ -1,4 +1,4 @@
-package com.mobassera.tickets.entities;
+package com.mobassera.tickets.domain.entities;
 
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

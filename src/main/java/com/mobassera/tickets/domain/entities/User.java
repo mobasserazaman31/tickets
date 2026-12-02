@@ -1,4 +1,4 @@
-package com.mobassera.tickets.entities;
+package com.mobassera.tickets.domain.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

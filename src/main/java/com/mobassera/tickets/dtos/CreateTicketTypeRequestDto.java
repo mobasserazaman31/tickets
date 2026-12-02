@@ -1,0 +1,24 @@
+package com.mobassera.tickets.dtos;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class CreateTicketTypeRequestDto {
+
+    @NotNull(message = "Name cannot be null")
+    private String name;
+    
+    @NotNull(message = "Price cannot be null")
+    @PositiveOrZero(message = "Price must be zero or positive")
+    private Double price;
+    
+    private String description;
+        
+    private Integer totalAvailable;
+}

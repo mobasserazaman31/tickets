@@ -1,4 +1,4 @@
-package com.mobassera.tickets.entities;
+package com.mobassera.tickets.domain.entities;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -50,8 +50,10 @@ public class Event {
     @Column(nullable = false)
     private String name;
 
+    @Column (name = "event_start")
     private LocalDateTime start;
  
+    @Column (name = "event_end")
     private LocalDateTime end;
 
     private LocalDateTime salesStart;
