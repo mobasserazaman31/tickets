@@ -1,10 +1,12 @@
 package com.mobassera.tickets.services;
 import com.mobassera.tickets.domain.CreateEventRequest;
 import com.mobassera.tickets.domain.entities.Event;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 public interface EventService {
 
     Event createEvent(UUID organizerId, CreateEventRequest request);
+    Page<Event> listEventsForOrganizer(UUID organizerId, Pageable pageable);
     
 }

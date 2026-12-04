@@ -1,12 +1,15 @@
 package com.mobassera.tickets.controllers;
 
 import java.util.UUID;
-
+import com.mobassera.tickets.dtos.ListEventsResponseDto;
 import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,6 +44,15 @@ public class EventController {
         Event event = eventService.createEvent(organizerId,createEventRequest);
         CreateEventResponseDto responseDto = eventMapper.toDto(event);
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<ListEventsResponseDto>> listEventsForOrganizer(@AuthenticationPrincipal Jwt jwt, Pageable pageable) {
+        UUID organizerId = UUID.fromString(jwt.getSubject());
+        log.info("Listing events for organizer with ID {}", organizerId);
+        Page<ListEventsResponseDto> responseDto = eventService.listEventsForOrganizer(organizerId, pageable)
+            .map(eventMapper::toListEventsResponseDto);
+        return ResponseEntity.ok(responseDto);
     }
 
 
