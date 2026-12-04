@@ -14,6 +14,7 @@ import com.mobassera.tickets.domain.entities.User;
 
 import java.util.UUID;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -62,6 +63,12 @@ public class EventServiceImpl implements EventService {
         return eventRepository.findByOrganizerId(organizerId, pageable);
     }
 
+    @Override
+    public Optional<Event> getEventForOrganizer(UUID organizerId, UUID eventId) {
+        return eventRepository.findByIdAndOrganizerId(eventId, organizerId);
+    }
+
+    
     
 
 }

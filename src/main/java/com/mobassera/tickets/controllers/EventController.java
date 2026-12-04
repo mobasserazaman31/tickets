@@ -1,7 +1,10 @@
 package com.mobassera.tickets.controllers;
 
+import java.util.Optional;
 import java.util.UUID;
+import org.springframework.web.bind.annotation.PathVariable;
 import com.mobassera.tickets.dtos.ListEventsResponseDto;
+import com.mobassera.tickets.dtos.GetEventDetailsReponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -56,6 +59,14 @@ public class EventController {
     }
 
 
+    @GetMapping("/{eventId}")
+    public ResponseEntity<GetEventDetailsReponseDto> getEventDetails(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId) {
+        UUID organizerId = UUID.fromString(jwt.getSubject());
+        log.info("Getting details for event with ID {} for organizer with ID {}", eventId, organizerId);
+        return eventService.getEventForOrganizer(organizerId, eventId).map(eventMapper::toGetEventDetailsReponseDto)
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
     
 }

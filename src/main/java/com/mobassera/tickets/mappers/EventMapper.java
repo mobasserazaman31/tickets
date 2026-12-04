@@ -4,6 +4,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 import com.mobassera.tickets.dtos.ListEventsResponseDto;
 import com.mobassera.tickets.dtos.ListEventsTicketTypeResponseDto;
+import com.mobassera.tickets.dtos.GetEventDetailsReponseDto;
+import com.mobassera.tickets.dtos.GetEventDetailsTicketTypeReponseDto;
 
 import com.mobassera.tickets.domain.CreateTicketTypeRequest;
 import com.mobassera.tickets.domain.entities.Event;
@@ -23,6 +25,8 @@ public interface EventMapper {
     CreateTicketTypeResponseDto toDto(TicketType ticketType);
     ListEventsTicketTypeResponseDto toListEventsTicketTypeResponseDto(TicketType ticketType);
     ListEventsResponseDto toListEventsResponseDto(Event event);
+    GetEventDetailsReponseDto toGetEventDetailsReponseDto(Event event);
+    GetEventDetailsTicketTypeReponseDto toGetEventDetailsTicketTypeReponseDto(TicketType ticketType);
 
     
 
