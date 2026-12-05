@@ -4,10 +4,16 @@ import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 import com.mobassera.tickets.dtos.ListEventsResponseDto;
 import com.mobassera.tickets.dtos.ListEventsTicketTypeResponseDto;
+import com.mobassera.tickets.dtos.UpdateEventRequestDto;
+import com.mobassera.tickets.dtos.UpdateEventResponseDto;
+import com.mobassera.tickets.dtos.UpdateTicketTypeRequestDto;
+import com.mobassera.tickets.dtos.UpdateTicketTypeResponseDto;
 import com.mobassera.tickets.dtos.GetEventDetailsReponseDto;
 import com.mobassera.tickets.dtos.GetEventDetailsTicketTypeReponseDto;
 
 import com.mobassera.tickets.domain.CreateTicketTypeRequest;
+import com.mobassera.tickets.domain.UpdateEventRequest;
+import com.mobassera.tickets.domain.UpdateTicketTypeRequest;
 import com.mobassera.tickets.domain.entities.Event;
 import com.mobassera.tickets.domain.entities.TicketType;
 import com.mobassera.tickets.dtos.CreateTicketTypeRequestDto;
@@ -16,22 +22,31 @@ import com.mobassera.tickets.domain.CreateEventRequest;
 import com.mobassera.tickets.dtos.CreateEventRequestDto;
 import com.mobassera.tickets.dtos.CreateEventResponseDto;
 
-@Mapper (componentModel = "spring", unmappedTargetPolicy = org.mapstruct.ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring", unmappedTargetPolicy = org.mapstruct.ReportingPolicy.IGNORE)
 public interface EventMapper {
 
     CreateTicketTypeRequest fromDto(CreateTicketTypeRequestDto dto);
+
     CreateEventRequest fromDto(CreateEventRequestDto dto);
-    CreateEventResponseDto toDto(Event event);
-    CreateTicketTypeResponseDto toDto(TicketType ticketType);
+
+    CreateEventResponseDto toCreateEventResponseDto(Event event);
+
+    CreateTicketTypeResponseDto toCreateTicketTypeResponseDto(TicketType ticketType);
+
     ListEventsTicketTypeResponseDto toListEventsTicketTypeResponseDto(TicketType ticketType);
+
     ListEventsResponseDto toListEventsResponseDto(Event event);
+
     GetEventDetailsReponseDto toGetEventDetailsReponseDto(Event event);
+
     GetEventDetailsTicketTypeReponseDto toGetEventDetailsTicketTypeReponseDto(TicketType ticketType);
 
-    
+    UpdateEventRequest fromDto(UpdateEventRequestDto dto);
 
+    UpdateEventResponseDto toUpdateEventResponseDto(Event event);
 
+    UpdateTicketTypeRequest fromDto(UpdateTicketTypeRequestDto dto);
 
+    UpdateTicketTypeResponseDto toUpdateTicketTypeResponseDto(TicketType ticketType);
 
-    
 }

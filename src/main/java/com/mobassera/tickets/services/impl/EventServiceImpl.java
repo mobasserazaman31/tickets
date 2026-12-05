@@ -1,20 +1,33 @@
 package com.mobassera.tickets.services.impl;
 
 import com.mobassera.tickets.services.EventService;
+
+import jakarta.transaction.Transactional;
+
 import com.mobassera.tickets.repositories.UserRepository;
 import com.mobassera.tickets.repositories.EventRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import com.mobassera.tickets.exceptions.EventUpdateException;
+import com.mobassera.tickets.exceptions.TicketTypeNotFoundException;
 import com.mobassera.tickets.exceptions.UserNotFoundException;
 import com.mobassera.tickets.domain.CreateEventRequest;
+import com.mobassera.tickets.domain.UpdateEventRequest;
+import com.mobassera.tickets.domain.UpdateTicketTypeRequest;
+import java.util.function.Function;
+
+import java.util.Objects;
 import com.mobassera.tickets.domain.entities.Event;
 import com.mobassera.tickets.domain.entities.TicketType;
 import com.mobassera.tickets.domain.entities.User;
 
 import java.util.UUID;
+import java.util.stream.Collectors;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,13 +35,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j 
+@Slf4j
 public class EventServiceImpl implements EventService {
 
     private final UserRepository userRepository;
     private final EventRepository eventRepository;
 
     @Override
+    @Transactional 
     public Event createEvent(UUID organizerId, CreateEventRequest request) {
         log.info("Creating event for organizer with ID {}", organizerId);
         User organizer = userRepository.findById(organizerId)
@@ -68,7 +82,60 @@ public class EventServiceImpl implements EventService {
         return eventRepository.findByIdAndOrganizerId(eventId, organizerId);
     }
 
-    
-    
+    @Override
+    @Transactional 
+    public Event updateEventForOrganizer(UUID organizerId, UUID eventId, UpdateEventRequest request) {
+        if (request.getId() == null)
+            throw new EventUpdateException("Event ID must not be null");
+        if (!eventId.equals(request.getId()))
+            throw new EventUpdateException("Event ID mismatch");
+        Event existingEvent = eventRepository.findByIdAndOrganizerId(eventId, organizerId)
+                .orElseThrow(() -> new EventUpdateException(
+                        String.format("Event with ID %s not found for organizer with ID %s", eventId, organizerId)));
 
+        existingEvent.setName(request.getName());
+        existingEvent.setStart(request.getStart());
+        existingEvent.setEnd(request.getEnd());
+        existingEvent.setSalesStart(request.getSalesStart());
+        existingEvent.setSalesEnd(request.getSalesEnd());
+        existingEvent.setVenue(request.getVenue());
+        existingEvent.setStatus(request.getStatus());
+
+        Set<UUID> ticketTypeIds = request.getTicketTypes().stream()
+                .map(UpdateTicketTypeRequest::getId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        existingEvent.getTicketTypes().removeIf(ticketType -> !ticketTypeIds.contains(ticketType.getId()));
+
+        Map<UUID, TicketType> existingTicketTypesMap = existingEvent.getTicketTypes().stream()
+                .collect(Collectors.toMap(TicketType::getId, Function.identity()));
+
+        for (UpdateTicketTypeRequest ticketTypeRequest : request.getTicketTypes()) {
+            TicketType ticketType;
+
+            if (ticketTypeRequest.getId() == null) {
+                ticketType = new TicketType();
+                ticketType.setEvent(existingEvent);
+                existingEvent.getTicketTypes().add(ticketType);
+            } else {
+                ticketType = existingTicketTypesMap.get(ticketTypeRequest.getId());
+                if (ticketType == null) {
+                    throw new TicketTypeNotFoundException(String.format(
+                            "Ticket type with ID '%s' does not exist", ticketTypeRequest.getId()));
+                }
+            }
+
+            ticketType.setName(ticketTypeRequest.getName());
+            ticketType.setPrice(ticketTypeRequest.getPrice());
+            ticketType.setDescription(ticketTypeRequest.getDescription());
+            ticketType.setTotalAvailable(ticketTypeRequest.getTotalAvailable());
+        }
+        return eventRepository.save(existingEvent);
+    }
+
+    @Override
+    public void deleteEventForOrganizer(UUID organizerId, UUID eventId) {
+        eventRepository.findByIdAndOrganizerId(eventId, organizerId).ifPresent(eventRepository::delete);
+    }
 }

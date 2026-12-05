@@ -4,6 +4,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import com.mobassera.tickets.dtos.ErrorDto;
 import com.mobassera.tickets.exceptions.UserNotFoundException;
+import com.mobassera.tickets.exceptions.TicketTypeNotFoundException;
+import com.mobassera.tickets.exceptions.EventNotFoundException;
+import com.mobassera.tickets.exceptions.EventUpdateException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -16,10 +19,28 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @Slf4j
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(EventUpdateException.class)
+    public ResponseEntity<ErrorDto> handleEventUpdateException(EventUpdateException ex) {
+        log.error("Event update failed: {}", ex);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorDto("Event update failed."));
+    }
+
+    @ExceptionHandler(TicketTypeNotFoundException.class)
+    public ResponseEntity<ErrorDto> handleTicketTypeNotFoundException(TicketTypeNotFoundException ex) {
+        log.error("Ticket type not found: {}", ex);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorDto("Ticket type not found."));
+    }
+
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ErrorDto> handleUserNotFoundException(UserNotFoundException ex) {
         log.error("User not found: {}", ex);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorDto("User not found."));
+    }
+
+    @ExceptionHandler(EventNotFoundException.class)
+    public ResponseEntity<ErrorDto> handleEventNotFoundException(EventNotFoundException ex) {
+        log.error("Event not found: {}", ex);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorDto("Event not found."));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
