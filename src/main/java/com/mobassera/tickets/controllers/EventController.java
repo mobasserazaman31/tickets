@@ -3,6 +3,7 @@ package com.mobassera.tickets.controllers;
 import java.util.UUID;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.mobassera.tickets.dtos.ListEventsResponseDto;
+import com.mobassera.tickets.dtos.ListPublishedEventsResponseDto;
 import com.mobassera.tickets.dtos.UpdateEventRequestDto;
 import com.mobassera.tickets.dtos.UpdateEventResponseDto;
 import com.mobassera.tickets.dtos.GetEventDetailsReponseDto;
@@ -91,4 +92,6 @@ public class EventController {
         eventService.deleteEventForOrganizer(organizerId, eventId);
         return ResponseEntity.noContent().build();
     }
+
+
 }

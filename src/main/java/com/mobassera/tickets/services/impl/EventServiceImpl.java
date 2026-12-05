@@ -21,6 +21,7 @@ import java.util.Objects;
 import com.mobassera.tickets.domain.entities.Event;
 import com.mobassera.tickets.domain.entities.TicketType;
 import com.mobassera.tickets.domain.entities.User;
+import com.mobassera.tickets.enums.EventStatus;
 
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -137,5 +138,15 @@ public class EventServiceImpl implements EventService {
     @Override
     public void deleteEventForOrganizer(UUID organizerId, UUID eventId) {
         eventRepository.findByIdAndOrganizerId(eventId, organizerId).ifPresent(eventRepository::delete);
+    }
+
+    @Override
+    public Page<Event> listPublishedEvents(Pageable pageable) {
+        return eventRepository.findByStatus(EventStatus.PUBLISHED, pageable);
+    }
+
+    @Override
+    public Page<Event> searchPublishedEvents(String query, Pageable pageable) {
+        return eventRepository.searchEvents(query, pageable);
     }
 }
