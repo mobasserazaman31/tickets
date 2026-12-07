@@ -149,4 +149,9 @@ public class EventServiceImpl implements EventService {
     public Page<Event> searchPublishedEvents(String query, Pageable pageable) {
         return eventRepository.searchEvents(query, pageable);
     }
+
+    @Override
+    public Optional<Event> getPublishedEvent(UUID eventId) {
+        return eventRepository.findByIdAndStatus(eventId, EventStatus.PUBLISHED);
+    }
 }

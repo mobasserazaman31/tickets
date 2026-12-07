@@ -1,7 +1,8 @@
 package com.mobassera.tickets.mappers;
 
 import org.mapstruct.Mapper;
-import org.mapstruct.ReportingPolicy;
+import com.mobassera.tickets.dtos.GetPublishedEventDetailsReponseDto;
+import com.mobassera.tickets.dtos.GetPublishedEventDetailsTicketTypeReponseDto;
 import com.mobassera.tickets.dtos.ListEventsResponseDto;
 import com.mobassera.tickets.dtos.ListEventsTicketTypeResponseDto;
 import com.mobassera.tickets.dtos.ListPublishedEventsResponseDto;
@@ -51,4 +52,8 @@ public interface EventMapper {
     UpdateTicketTypeResponseDto toUpdateTicketTypeResponseDto(TicketType ticketType);
 
     ListPublishedEventsResponseDto toListPublishedEventsResponseDto(Event event);
+
+    GetPublishedEventDetailsReponseDto toGetPublishedEventDetailsReponseDto(Event event);
+
+    GetPublishedEventDetailsTicketTypeReponseDto toGetPublishedEventDetailsTicketTypeReponseDto(TicketType ticketType);
 }
