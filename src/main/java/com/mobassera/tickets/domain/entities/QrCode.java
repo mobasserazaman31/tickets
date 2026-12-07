@@ -36,14 +36,13 @@ import com.mobassera.tickets.enums.QrCodeStatus;
 public class QrCode {
     @Id
     @Column(updatable = false)
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private QrCodeStatus status;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT") //?
     private String value;
 
     @ManyToOne(fetch = FetchType.LAZY)

@@ -7,6 +7,7 @@ import com.mobassera.tickets.exceptions.UserNotFoundException;
 import com.mobassera.tickets.exceptions.TicketTypeNotFoundException;
 import com.mobassera.tickets.exceptions.EventNotFoundException;
 import com.mobassera.tickets.exceptions.EventUpdateException;
+import com.mobassera.tickets.exceptions.QrCodeGenerationException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -18,6 +19,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler (QrCodeGenerationException.class)
+    public ResponseEntity<ErrorDto> handleQrCodeGenerationException(QrCodeGenerationException ex) {
+        log.error("QR code generation failed: {}", ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorDto("QR code generation failed."));
+    }
 
     @ExceptionHandler(EventUpdateException.class)
     public ResponseEntity<ErrorDto> handleEventUpdateException(EventUpdateException ex) {
