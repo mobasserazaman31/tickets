@@ -10,6 +10,7 @@ import com.mobassera.tickets.domain.entities.Ticket;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import java.util.UUID;
+import java.util.Optional;
 
 @Service 
 @RequiredArgsConstructor 
@@ -21,5 +22,8 @@ public class TicketServiceImpl implements TicketService {
     public Page<Ticket> listTicketsForUser(UUID purchaserId, Pageable pageable) {
         return ticketRepository.findByPurchaserId(purchaserId, pageable);
     }
-   
+    @Override
+    public Optional<Ticket> getTicketForUser(UUID ticketId, UUID purchaserId) {
+        return ticketRepository.findByIdAndPurchaserId(ticketId, purchaserId);
+    }
 }
