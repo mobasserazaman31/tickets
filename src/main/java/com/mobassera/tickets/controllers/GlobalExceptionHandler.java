@@ -10,6 +10,7 @@ import com.mobassera.tickets.exceptions.EventUpdateException;
 import com.mobassera.tickets.exceptions.QrCodeGenerationException;
 import com.mobassera.tickets.exceptions.QrCodeNotFoundException;
 import com.mobassera.tickets.exceptions.TicketSoldOutException;
+import com.mobassera.tickets.exceptions.TicketNotFoundException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -21,6 +22,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(TicketNotFoundException.class)
+    public ResponseEntity<ErrorDto> handleTicketNotFoundException(TicketNotFoundException ex) {
+        log.error("Ticket not found: {}", ex);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorDto("Ticket not found."));
+    }
 
     @ExceptionHandler(TicketSoldOutException.class)
     public ResponseEntity<ErrorDto> handleTicketSoldOutException(TicketSoldOutException ex) {
