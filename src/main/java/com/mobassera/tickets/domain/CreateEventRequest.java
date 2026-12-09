@@ -18,6 +18,6 @@ public class CreateEventRequest {
     private LocalDateTime start;
     private LocalDateTime end;
     private String venue;
-    private EventStatus status; // Assuming status is a string, you may change it to an enum if needed
+    private EventStatus status;
     private List<CreateTicketTypeRequest> ticketTypes = new ArrayList<>();
 }

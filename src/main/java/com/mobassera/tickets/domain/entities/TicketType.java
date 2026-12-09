@@ -9,6 +9,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.JoinColumn;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -47,6 +49,9 @@ public class TicketType {
     @Column(nullable = false)
     private Double price;
 
+    @NotNull(message = "Total available cannot be null")
+    @Positive(message = "Total available must be positive")
+    @Column(nullable = false)
     private Integer totalAvailable;
 
     @ManyToOne (fetch = FetchType.LAZY)

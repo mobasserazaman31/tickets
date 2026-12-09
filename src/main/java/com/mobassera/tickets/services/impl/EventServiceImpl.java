@@ -132,11 +132,6 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public void deleteEventForOrganizer(UUID organizerId, UUID eventId) {
-        eventRepository.findByIdAndOrganizerId(eventId, organizerId).ifPresent(eventRepository::delete);
-    }
-
-    @Override
     public Page<Event> listPublishedEvents(Pageable pageable) {
         return eventRepository.findByStatus(EventStatus.PUBLISHED, pageable);
     }

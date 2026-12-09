@@ -15,7 +15,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -84,14 +83,5 @@ public class EventController {
         UpdateEventResponseDto responseDto = eventMapper.toUpdateEventResponseDto(updatedEvent);
         return ResponseEntity.ok(responseDto);
     }
-
-    @DeleteMapping("/{eventId}")
-    public ResponseEntity<Void> deleteEventForOrganizer(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId) {
-        UUID organizerId = UUID.fromString(jwt.getSubject());
-        log.info("Deleting event with ID {} for organizer with ID {}", eventId, organizerId);
-        eventService.deleteEventForOrganizer(organizerId, eventId);
-        return ResponseEntity.noContent().build();
-    }
-
 
 }

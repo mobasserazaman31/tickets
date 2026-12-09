@@ -1,6 +1,7 @@
 package com.mobassera.tickets.dtos;
 
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,5 +21,7 @@ public class CreateTicketTypeRequestDto {
     
     private String description;
         
+    @NotNull(message = "Total available cannot be null")
+    @Positive(message = "Total available must be positive")
     private Integer totalAvailable;
 }
