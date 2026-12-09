@@ -17,6 +17,7 @@ public class CreateEventRequest {
     private String name;
     private LocalDateTime start;
     private LocalDateTime end;
+    private String timeZone;
     private String venue;
     private EventStatus status;
     private List<CreateTicketTypeRequest> ticketTypes = new ArrayList<>();

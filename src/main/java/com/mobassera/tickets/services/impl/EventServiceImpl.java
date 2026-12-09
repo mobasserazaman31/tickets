@@ -48,11 +48,13 @@ public class EventServiceImpl implements EventService {
         log.info("Creating event for organizer with ID {}", organizerId);
         User organizer = userRepository.findById(organizerId)
                 .orElseThrow(() -> new UserNotFoundException(String.format("User with ID %s not found", organizerId)));
+        EventTimes times = EventTimes.resolve(request.getStart(), request.getEnd(), request.getTimeZone());
         Event event = new Event();
         event.setOrganizer(organizer);
         event.setName(request.getName());
-        event.setStart(request.getStart());
-        event.setEnd(request.getEnd());
+        event.setStart(times.start());
+        event.setEnd(times.end());
+        event.setTimeZone(times.timeZone());
         event.setVenue(request.getVenue());
         event.setStatus(request.getStatus());
         List<TicketType> ticketTypes = request.getTicketTypes().stream()
@@ -96,9 +98,11 @@ public class EventServiceImpl implements EventService {
             throw new EventUpdateException("Only draft events can be updated.");
         }
 
+        EventTimes times = EventTimes.resolve(request.getStart(), request.getEnd(), request.getTimeZone());
         existingEvent.setName(request.getName());
-        existingEvent.setStart(request.getStart());
-        existingEvent.setEnd(request.getEnd());
+        existingEvent.setStart(times.start());
+        existingEvent.setEnd(times.end());
+        existingEvent.setTimeZone(times.timeZone());
         existingEvent.setVenue(request.getVenue());
         existingEvent.setStatus(request.getStatus());
 

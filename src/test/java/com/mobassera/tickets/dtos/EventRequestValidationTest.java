@@ -80,6 +80,23 @@ class EventRequestValidationTest {
                 assertEquals(0, validator.validateProperty(create, "validEventTimeRange").size());
                 assertEquals(0, validator.validateProperty(update, "validEventTimeRange").size());
             }
+
+        }
+    }
+
+    @Test
+    void createAndUpdateRequireTimeZone() {
+        try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
+            Validator validator = factory.getValidator();
+            CreateEventRequestDto create = new CreateEventRequestDto();
+            UpdateEventRequestDto update = new UpdateEventRequestDto();
+            for (String zone : new String[] {null, "", "   ", "America/New_York"}) {
+                create.setTimeZone(zone);
+                update.setTimeZone(zone);
+                int expected = zone == null || zone.isBlank() ? 1 : 0;
+                assertEquals(expected, validator.validateProperty(create, "timeZone").size());
+                assertEquals(expected, validator.validateProperty(update, "timeZone").size());
+            }
         }
     }
 }

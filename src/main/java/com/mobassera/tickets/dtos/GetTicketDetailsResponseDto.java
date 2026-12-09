@@ -1,6 +1,6 @@
 package com.mobassera.tickets.dtos;
 import java.util.UUID;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import com.mobassera.tickets.enums.TicketStatus;
 
 import lombok.AllArgsConstructor;
@@ -18,8 +18,9 @@ public class GetTicketDetailsResponseDto {
     private String description;
     private String eventName;
     private String eventVenue;
-    private LocalDateTime eventStart;
-    private LocalDateTime eventEnd;
+    private Instant eventStart;
+    private Instant eventEnd;
+    private String eventTimeZone;
 
     
 }

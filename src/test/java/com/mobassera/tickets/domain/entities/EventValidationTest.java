@@ -3,7 +3,8 @@ package com.mobassera.tickets.domain.entities;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import org.junit.jupiter.api.Test;
 
@@ -21,8 +22,8 @@ class EventValidationTest {
             Event event = new Event();
             assertEquals(1, validator.validateProperty(event, "start").size());
             assertEquals(1, validator.validateProperty(event, "end").size());
-            event.setStart(LocalDateTime.of(2027, 6, 15, 18, 0));
-            event.setEnd(LocalDateTime.of(2027, 6, 15, 22, 0));
+            event.setStart(Instant.parse("2027-06-15T22:00:00Z"));
+            event.setEnd(Instant.parse("2027-06-16T02:00:00Z"));
             assertEquals(0, validator.validateProperty(event, "start").size());
             assertEquals(0, validator.validateProperty(event, "end").size());
         }
@@ -39,13 +40,13 @@ class EventValidationTest {
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
             Validator validator = factory.getValidator();
             Event event = new Event();
-            LocalDateTime start = LocalDateTime.of(2027, 6, 15, 18, 0);
+            Instant start = Instant.parse("2027-06-15T22:00:00Z");
             event.setStart(start);
-            event.setEnd(start.minusMinutes(1));
+            event.setEnd(start.minus(1, ChronoUnit.MINUTES));
             assertEquals(1, validator.validateProperty(event, "validEventTimeRange").size());
             event.setEnd(start);
             assertEquals(1, validator.validateProperty(event, "validEventTimeRange").size());
-            event.setEnd(start.plusMinutes(1));
+            event.setEnd(start.plus(1, ChronoUnit.MINUTES));
             assertEquals(0, validator.validateProperty(event, "validEventTimeRange").size());
             event.setStart(null);
             assertEquals(0, validator.validateProperty(event, "validEventTimeRange").size());

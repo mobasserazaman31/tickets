@@ -6,6 +6,7 @@ import com.mobassera.tickets.dtos.GetEventDetailsTicketTypeReponseDto;
 import com.mobassera.tickets.enums.EventStatus;
 
 import java.time.LocalDateTime;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,8 +18,9 @@ public class GetEventDetailsReponseDto {
 
     private UUID id;
     private String name;
-    private LocalDateTime start;
-    private LocalDateTime end;
+    private Instant start;
+    private Instant end;
+    private String timeZone;
     private String venue;
     private EventStatus status;
     List<GetEventDetailsTicketTypeReponseDto> ticketTypes = new ArrayList<>();

@@ -22,6 +22,7 @@ public interface TicketMapper {
     @Mapping(source = "ticketType.event.venue", target = "eventVenue")
     @Mapping(source = "ticketType.event.start", target = "eventStart")
     @Mapping(source = "ticketType.event.end", target = "eventEnd")
+    @Mapping(source = "ticketType.event.timeZone", target = "eventTimeZone")
     GetTicketDetailsResponseDto toGetTicketDetailsResponseDto(Ticket ticket);
     
 }

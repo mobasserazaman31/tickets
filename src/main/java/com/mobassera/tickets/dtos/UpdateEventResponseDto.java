@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.UUID;
 import java.time.LocalDateTime;
+import java.time.Instant;
 import com.mobassera.tickets.enums.EventStatus;
 
 
@@ -16,8 +17,9 @@ public class UpdateEventResponseDto {
     
     private UUID id;
     private String name;
-    private LocalDateTime start;
-    private LocalDateTime end;
+    private Instant start;
+    private Instant end;
+    private String timeZone;
     private String venue;
     private EventStatus status;
     private List<UpdateTicketTypeResponseDto> ticketTypes;

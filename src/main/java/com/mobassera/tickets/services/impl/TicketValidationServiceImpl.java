@@ -16,6 +16,8 @@ import com.mobassera.tickets.enums.TicketValidationStatus;
 import com.mobassera.tickets.exceptions.QrCodeNotFoundException;
 import com.mobassera.tickets.exceptions.TicketNotFoundException;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -28,6 +30,7 @@ public class TicketValidationServiceImpl implements TicketValidationService {
     private final QrCodeRepository qrCodeRepository;
     private final TicketRepository ticketRepository;
     private final TicketValidationRepository ticketValidationRepository;
+    private final Clock clock;
 
     @Override
     public TicketValidation validateTicketByQrCode(UUID qrCodeId) {
@@ -48,6 +51,11 @@ public class TicketValidationServiceImpl implements TicketValidationService {
         TicketValidation ticketValidation = new TicketValidation();
         ticketValidation.setTicket(ticket);
         ticketValidation.setValidationMethod(validationMethod);
+
+        if (!Instant.now(clock).isBefore(ticket.getTicketType().getEvent().getEnd())) {
+            ticketValidation.setStatus(TicketValidationStatus.EXPIRED);
+            return ticketValidationRepository.save(ticketValidation);
+        }
 
         /**
          * The logic checks whether the ticket has already been successfully validated:

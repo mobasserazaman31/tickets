@@ -34,6 +34,9 @@ public class UpdateEventRequestDto {
     @NotNull(message = "Event end cannot be null")
     private LocalDateTime end;
 
+    @NotBlank(message = "Time zone cannot be blank")
+    private String timeZone;
+
     @NotBlank(message = "Venue cannot be blank")
     private String venue;
 

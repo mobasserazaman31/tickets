@@ -17,6 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -34,6 +35,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import com.mobassera.tickets.enums.EventStatus;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -55,11 +57,15 @@ public class Event {
 
     @NotNull(message = "Event start cannot be null")
     @Column(name = "event_start", nullable = false)
-    private LocalDateTime start;
+    private Instant start;
  
     @NotNull(message = "Event end cannot be null")
     @Column(name = "event_end", nullable = false)
-    private LocalDateTime end;
+    private Instant end;
+
+    @NotBlank(message = "Time zone cannot be blank")
+    @Column(nullable = false)
+    private String timeZone;
 
     @Column(nullable = false) 
     private String venue;
@@ -111,6 +117,7 @@ public class Event {
                 && Objects.equals(name, event.name)
                 && Objects.equals(start, event.start)
                 && Objects.equals(end, event.end)
+                && Objects.equals(timeZone, event.timeZone)
                 && Objects.equals(venue, event.venue)
                 && status == event.status
                 && Objects.equals(createdAt, event.createdAt)
@@ -119,7 +126,7 @@ public class Event {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, start, end, venue, status, createdAt, updatedAt);
+        return Objects.hash(id, name, start, end, timeZone, venue, status, createdAt, updatedAt);
     }
 
 }

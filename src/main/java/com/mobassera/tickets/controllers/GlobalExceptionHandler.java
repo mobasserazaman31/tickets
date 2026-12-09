@@ -7,6 +7,7 @@ import com.mobassera.tickets.exceptions.UserNotFoundException;
 import com.mobassera.tickets.exceptions.TicketTypeNotFoundException;
 import com.mobassera.tickets.exceptions.EventNotFoundException;
 import com.mobassera.tickets.exceptions.EventUpdateException;
+import com.mobassera.tickets.exceptions.InvalidEventTimeException;
 import com.mobassera.tickets.exceptions.QrCodeGenerationException;
 import com.mobassera.tickets.exceptions.QrCodeNotFoundException;
 import com.mobassera.tickets.exceptions.TicketSoldOutException;
@@ -22,6 +23,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(InvalidEventTimeException.class)
+    public ResponseEntity<ErrorDto> handleInvalidEventTimeException(InvalidEventTimeException ex) {
+        log.warn("Invalid event time: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorDto(ex.getMessage()));
+    }
 
     @ExceptionHandler(TicketNotFoundException.class)
     public ResponseEntity<ErrorDto> handleTicketNotFoundException(TicketNotFoundException ex) {
