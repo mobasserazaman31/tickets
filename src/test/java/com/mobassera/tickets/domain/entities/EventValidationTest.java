@@ -33,4 +33,25 @@ class EventValidationTest {
         assertFalse(Event.class.getDeclaredField("start").getAnnotation(Column.class).nullable());
         assertFalse(Event.class.getDeclaredField("end").getAnnotation(Column.class).nullable());
     }
+
+    @Test
+    void startMustBeBeforeEnd() {
+        try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
+            Validator validator = factory.getValidator();
+            Event event = new Event();
+            LocalDateTime start = LocalDateTime.of(2027, 6, 15, 18, 0);
+            event.setStart(start);
+            event.setEnd(start.minusMinutes(1));
+            assertEquals(1, validator.validateProperty(event, "validEventTimeRange").size());
+            event.setEnd(start);
+            assertEquals(1, validator.validateProperty(event, "validEventTimeRange").size());
+            event.setEnd(start.plusMinutes(1));
+            assertEquals(0, validator.validateProperty(event, "validEventTimeRange").size());
+            event.setStart(null);
+            assertEquals(0, validator.validateProperty(event, "validEventTimeRange").size());
+            event.setStart(start);
+            event.setEnd(null);
+            assertEquals(0, validator.validateProperty(event, "validEventTimeRange").size());
+        }
+    }
 }

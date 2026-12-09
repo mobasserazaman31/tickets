@@ -7,9 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mobassera.tickets.enums.EventStatus;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -42,4 +44,9 @@ public class UpdateEventRequestDto {
     @Valid
     private List<UpdateTicketTypeRequestDto> ticketTypes = new ArrayList<>();
 
+    @JsonIgnore
+    @AssertTrue(message = "Event start must be before event end")
+    public boolean isValidEventTimeRange() {
+        return start == null || end == null || start.isBefore(end);
+    }
 }
