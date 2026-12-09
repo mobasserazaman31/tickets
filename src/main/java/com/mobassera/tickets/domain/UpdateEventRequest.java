@@ -19,8 +19,6 @@ public class UpdateEventRequest {
     private String name;
     private LocalDateTime start;
     private LocalDateTime end;
-    private LocalDateTime salesStart;
-    private LocalDateTime salesEnd;
     private String venue;
     private EventStatus status; // Assuming status is a string, you may change it to an enum if needed
     private List<UpdateTicketTypeRequest> ticketTypes = new ArrayList<>();

@@ -56,10 +56,6 @@ public class Event {
     @Column (name = "event_end")
     private LocalDateTime end;
 
-    private LocalDateTime salesStart;
-
-    private LocalDateTime salesEnd;
-
     @Column(nullable = false) 
     private String venue;
 
@@ -104,8 +100,6 @@ public class Event {
                 && Objects.equals(name, event.name)
                 && Objects.equals(start, event.start)
                 && Objects.equals(end, event.end)
-                && Objects.equals(salesStart, event.salesStart)
-                && Objects.equals(salesEnd, event.salesEnd)
                 && Objects.equals(venue, event.venue)
                 && status == event.status
                 && Objects.equals(createdAt, event.createdAt)
@@ -114,8 +108,7 @@ public class Event {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, start, end, salesStart, salesEnd, venue, status,
-                organizer, createdAt, updatedAt);
+        return Objects.hash(id, name, start, end, venue, status, createdAt, updatedAt);
     }
 
 }

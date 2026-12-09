@@ -21,7 +21,7 @@ public class TicketTypeController {
     private final TicketTypeService ticketTypeService;
 
     @PostMapping("/{ticketTypeId}/tickets")
-    public ResponseEntity<Void> purchaseTicket(@AuthenticationPrincipal Jwt jwt, @PathVariable("eventId") UUID eventId, @PathVariable("ticketTypeId") UUID ticketTypeId) {
+    public ResponseEntity<Void> purchaseTicket(@AuthenticationPrincipal Jwt jwt, @PathVariable("ticketTypeId") UUID ticketTypeId) {
         UUID purchaserId = UUID.fromString(jwt.getSubject());
         ticketTypeService.purchaseTicket(purchaserId, ticketTypeId);
         

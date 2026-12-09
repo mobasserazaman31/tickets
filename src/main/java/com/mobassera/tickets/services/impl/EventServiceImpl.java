@@ -53,8 +53,6 @@ public class EventServiceImpl implements EventService {
         event.setName(request.getName());
         event.setStart(request.getStart());
         event.setEnd(request.getEnd());
-        event.setSalesStart(request.getSalesStart());
-        event.setSalesEnd(request.getSalesEnd());
         event.setVenue(request.getVenue());
         event.setStatus(request.getStatus());
         List<TicketType> ticketTypes = request.getTicketTypes().stream()
@@ -97,8 +95,6 @@ public class EventServiceImpl implements EventService {
         existingEvent.setName(request.getName());
         existingEvent.setStart(request.getStart());
         existingEvent.setEnd(request.getEnd());
-        existingEvent.setSalesStart(request.getSalesStart());
-        existingEvent.setSalesEnd(request.getSalesEnd());
         existingEvent.setVenue(request.getVenue());
         existingEvent.setStatus(request.getStatus());
 

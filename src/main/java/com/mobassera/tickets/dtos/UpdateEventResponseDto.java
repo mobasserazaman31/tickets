@@ -18,8 +18,6 @@ public class UpdateEventResponseDto {
     private String name;
     private LocalDateTime start;
     private LocalDateTime end;
-    private LocalDateTime salesStart;
-    private LocalDateTime salesEnd;
     private String venue;
     private EventStatus status;
     private List<UpdateTicketTypeResponseDto> ticketTypes;
