@@ -3,8 +3,6 @@ package com.mobassera.tickets.domain.entities;
 
 import jakarta.persistence.Entity;
 import java.time.LocalDateTime;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.persistence.FetchType;
 import lombok.AllArgsConstructor;
@@ -25,8 +23,6 @@ import java.util.Objects;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
-import com.mobassera.tickets.enums.QrCodeStatus;
-
 @Entity
 @Table(name = "qr_codes")
 @Getter
@@ -38,10 +34,6 @@ public class QrCode {
     @Id
     @Column(updatable = false)
     private UUID id;
-
-    @Column(nullable = false)
-    @Enumerated(EnumType.STRING)
-    private QrCodeStatus status;
 
     @Column(nullable = false, columnDefinition = "TEXT") //?
     private String value;
@@ -67,7 +59,6 @@ public class QrCode {
             return false;
         }
         return Objects.equals(id, qrCode.id)
-                && status == qrCode.status
                 && Objects.equals(value, qrCode.value)
                 && Objects.equals(createdAt, qrCode.createdAt)
                 && Objects.equals(updatedAt, qrCode.updatedAt);
@@ -75,6 +66,6 @@ public class QrCode {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, status, value, createdAt, updatedAt);
+        return Objects.hash(id, value, createdAt, updatedAt);
     }
 }

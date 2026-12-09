@@ -43,7 +43,7 @@ public class EventServiceImpl implements EventService {
     private final EventRepository eventRepository;
 
     @Override
-    @Transactional 
+    @Transactional
     public Event createEvent(UUID organizerId, CreateEventRequest request) {
         log.info("Creating event for organizer with ID {}", organizerId);
         User organizer = userRepository.findById(organizerId)
@@ -82,7 +82,7 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    @Transactional 
+    @Transactional
     public Event updateEventForOrganizer(UUID organizerId, UUID eventId, UpdateEventRequest request) {
         if (request.getId() == null)
             throw new EventUpdateException("Event ID must not be null");
@@ -91,6 +91,10 @@ public class EventServiceImpl implements EventService {
         Event existingEvent = eventRepository.findByIdAndOrganizerId(eventId, organizerId)
                 .orElseThrow(() -> new EventUpdateException(
                         String.format("Event with ID %s not found for organizer with ID %s", eventId, organizerId)));
+
+        if (existingEvent.getStatus() != EventStatus.DRAFT) {
+            throw new EventUpdateException("Only draft events can be updated.");
+        }
 
         existingEvent.setName(request.getName());
         existingEvent.setStart(request.getStart());

@@ -16,7 +16,6 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.mobassera.tickets.domain.entities.QrCode;
 import com.mobassera.tickets.domain.entities.Ticket;
-import com.mobassera.tickets.enums.QrCodeStatus;
 import com.mobassera.tickets.exceptions.QrCodeGenerationException;
 import com.mobassera.tickets.services.QrCodeService;
 
@@ -63,7 +62,6 @@ public class QrCodeServiceImpl implements QrCodeService {
             String qrCodeImage = generateQrCodeImage(qrCodeId);
             QrCode qrCode = new QrCode();
             qrCode.setId(qrCodeId);
-            qrCode.setStatus(QrCodeStatus.ACTIVE);
             qrCode.setValue(qrCodeImage);
             qrCode.setTicket(ticket);
             
