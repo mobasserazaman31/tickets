@@ -15,40 +15,36 @@ import jakarta.validation.ValidatorFactory;
 class EventRequestValidationTest {
 
     @Test
-    void createRequestRequiresTimesOnlyWhenPublished() {
+    void createRequestRequiresTimesForEveryStatus() {
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
             Validator validator = factory.getValidator();
-            CreateEventRequestDto request = new CreateEventRequestDto();
-            request.setStatus(EventStatus.DRAFT);
-            assertEquals(0, validator.validateProperty(request, "validPublishedEvent").size());
-
-            request.setStatus(EventStatus.PUBLISHED);
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setStart(LocalDateTime.of(2027, 6, 15, 18, 0));
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setEnd(LocalDateTime.of(2027, 6, 15, 22, 0));
-            assertEquals(0, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setStart(null);
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
+            for (EventStatus status : EventStatus.values()) {
+                CreateEventRequestDto request = new CreateEventRequestDto();
+                request.setStatus(status);
+                assertEquals(1, validator.validateProperty(request, "start").size());
+                assertEquals(1, validator.validateProperty(request, "end").size());
+                request.setStart(LocalDateTime.of(2027, 6, 15, 18, 0));
+                request.setEnd(LocalDateTime.of(2027, 6, 15, 22, 0));
+                assertEquals(0, validator.validateProperty(request, "start").size());
+                assertEquals(0, validator.validateProperty(request, "end").size());
+            }
         }
     }
 
     @Test
-    void updateRequestRequiresTimesOnlyWhenPublished() {
+    void updateRequestRequiresTimesForEveryStatus() {
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
             Validator validator = factory.getValidator();
-            UpdateEventRequestDto request = new UpdateEventRequestDto();
-            request.setStatus(EventStatus.DRAFT);
-            assertEquals(0, validator.validateProperty(request, "validPublishedEvent").size());
-
-            request.setStatus(EventStatus.PUBLISHED);
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setStart(LocalDateTime.of(2027, 6, 15, 18, 0));
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setEnd(LocalDateTime.of(2027, 6, 15, 22, 0));
-            assertEquals(0, validator.validateProperty(request, "validPublishedEvent").size());
-            request.setStart(null);
-            assertEquals(1, validator.validateProperty(request, "validPublishedEvent").size());
+            for (EventStatus status : EventStatus.values()) {
+                UpdateEventRequestDto request = new UpdateEventRequestDto();
+                request.setStatus(status);
+                assertEquals(1, validator.validateProperty(request, "start").size());
+                assertEquals(1, validator.validateProperty(request, "end").size());
+                request.setStart(LocalDateTime.of(2027, 6, 15, 18, 0));
+                request.setEnd(LocalDateTime.of(2027, 6, 15, 22, 0));
+                assertEquals(0, validator.validateProperty(request, "start").size());
+                assertEquals(0, validator.validateProperty(request, "end").size());
+            }
         }
     }
 }

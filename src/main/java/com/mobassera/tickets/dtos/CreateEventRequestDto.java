@@ -1,10 +1,8 @@
 package com.mobassera.tickets.dtos;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mobassera.tickets.enums.EventStatus;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -24,7 +22,10 @@ public class CreateEventRequestDto {
     @NotBlank(message = "Name cannot be blank")
     private String name;
     
+    @NotNull(message = "Event start cannot be null")
     private LocalDateTime start;
+
+    @NotNull(message = "Event end cannot be null")
     private LocalDateTime end;
 
     @NotBlank(message = "Venue cannot be blank")
@@ -36,18 +37,5 @@ public class CreateEventRequestDto {
     @NotEmpty(message = "Ticket types cannot be empty")
     @Valid 
     private List<CreateTicketTypeRequestDto> ticketTypes = new ArrayList<>();
-
-    @JsonIgnore
-    @AssertTrue (message = "Published events must have start and end")
-    public boolean isValidPublishedEvent() {
-        if (status == EventStatus.PUBLISHED) {
-            return start != null && end != null;
-        }
-        return true;
-    }
-
-
-
-
 
 }

@@ -7,11 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mobassera.tickets.enums.EventStatus;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -28,7 +26,10 @@ public class UpdateEventRequestDto {
     @NotBlank(message = "Name cannot be blank")
     private String name;
 
+    @NotNull(message = "Event start cannot be null")
     private LocalDateTime start;
+
+    @NotNull(message = "Event end cannot be null")
     private LocalDateTime end;
 
     @NotBlank(message = "Venue cannot be blank")
@@ -41,12 +42,4 @@ public class UpdateEventRequestDto {
     @Valid
     private List<UpdateTicketTypeRequestDto> ticketTypes = new ArrayList<>();
 
-    @JsonIgnore
-    @AssertTrue(message = "Published events must have start and end")
-    public boolean isValidPublishedEvent() {
-        if (status == EventStatus.PUBLISHED) {
-            return start != null && end != null;
-        }
-        return true;
-    }
 }

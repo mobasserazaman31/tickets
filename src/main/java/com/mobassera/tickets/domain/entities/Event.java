@@ -15,6 +15,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -50,10 +51,12 @@ public class Event {
     @Column(nullable = false)
     private String name;
 
-    @Column (name = "event_start")
+    @NotNull(message = "Event start cannot be null")
+    @Column(name = "event_start", nullable = false)
     private LocalDateTime start;
  
-    @Column (name = "event_end")
+    @NotNull(message = "Event end cannot be null")
+    @Column(name = "event_end", nullable = false)
     private LocalDateTime end;
 
     @Column(nullable = false) 
