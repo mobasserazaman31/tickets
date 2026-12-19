@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @Data 
 @AllArgsConstructor 
 @NoArgsConstructor 
-public class GetEventDetailsReponseDto {
+public class GetEventDetailsReponseDto                       {
 
     private UUID id;
     private String name;

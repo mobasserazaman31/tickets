@@ -85,9 +85,6 @@ public class Event {
     @ManyToMany (mappedBy = "attendingEvents") //attendingEvents is the field in User that maps this relationship
     private List<User> attendees = new ArrayList<>();
 
-    @ManyToMany (mappedBy = "staffingEvents")
-    private List<User> staff = new ArrayList<>();
-
     @OneToMany (mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TicketType> ticketTypes = new ArrayList<>();
 

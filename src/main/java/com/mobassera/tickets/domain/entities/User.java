@@ -46,14 +46,6 @@ public class User {
     @OneToMany (mappedBy = "organizer", cascade = CascadeType.ALL)
     List<Event> organizedEvents = new ArrayList<>();
 
-    @ManyToMany 
-    @JoinTable (
-        name = "user_staffing_events",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "event_id")
-    )
-    List<Event> staffingEvents = new ArrayList<>();
-
     @ManyToMany
     @JoinTable (
         name = "user_attending_events",

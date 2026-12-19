@@ -12,7 +12,9 @@ import com.mobassera.tickets.domain.entities.TicketType;
 @Mapper (componentModel = "spring", unmappedTargetPolicy = org.mapstruct.ReportingPolicy.IGNORE)
 public interface TicketMapper {
 
+    @Mapping(source = "event.name", target = "eventName")
     ListTicketsTicketTypeResponseDto toListTicketsTicketTypeResponseDto(TicketType ticketType);
+
 
     ListTicketsResponseDto toListTicketsResponseDto(Ticket ticket);
 

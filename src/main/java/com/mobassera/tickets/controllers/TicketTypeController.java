@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController 
 @RequiredArgsConstructor 
-@RequestMapping("api/v1/events/{eventId}/ticket-types")
+@RequestMapping("api/v1/ticket-types")
 public class TicketTypeController {
 
     private final TicketTypeService ticketTypeService;
 
-    @PostMapping("/{ticketTypeId}/tickets")
+    @PostMapping("/{ticketTypeId}/purchase")
     public ResponseEntity<Void> purchaseTicket(@AuthenticationPrincipal Jwt jwt, @PathVariable("ticketTypeId") UUID ticketTypeId) {
         UUID purchaserId = UUID.fromString(jwt.getSubject());
         ticketTypeService.purchaseTicket(purchaserId, ticketTypeId);

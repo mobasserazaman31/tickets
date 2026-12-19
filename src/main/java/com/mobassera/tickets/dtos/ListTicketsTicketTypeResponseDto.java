@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 public class ListTicketsTicketTypeResponseDto {
 
     private UUID id;
+    private String eventName;
     private String name;
     private Double price;
     
